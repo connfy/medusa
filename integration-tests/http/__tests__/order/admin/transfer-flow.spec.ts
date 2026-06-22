@@ -11,14 +11,14 @@ import { createOrderSeeder } from "../../fixtures/order"
 jest.setTimeout(300000)
 
 medusaIntegrationTestRunner({
-  testSuite: ({ dbConnection, getContainer, api }) => {
+  testSuite: ({ dbConnection, getContainer, api, dbUtils }) => {
     describe("Transfer Order flow (Admin)", () => {
       let order
       let customer
       let user
       let storeHeaders
 
-      beforeEach(async () => {
+      beforeAll(async () => {
         const container = getContainer()
 
         user = (await createAdminUser(dbConnection, adminHeaders, container))
@@ -51,6 +51,8 @@ medusaIntegrationTestRunner({
         ).data.customer
 
         order = seeders.order
+
+        await dbUtils.snapshot()
       })
 
       it("should pass order transfer flow from admin successfully", async () => {
@@ -288,7 +290,7 @@ medusaIntegrationTestRunner({
       let storeHeaders
       let signInToken
 
-      beforeEach(async () => {
+      beforeAll(async () => {
         const container = getContainer()
 
         const publishableKey = await generatePublishableKey(container)
@@ -326,6 +328,8 @@ medusaIntegrationTestRunner({
         ).data.token
 
         order = seeders.order
+
+        await dbUtils.snapshot()
       })
 
       it("should pass order transfer flow from storefront successfully", async () => {
